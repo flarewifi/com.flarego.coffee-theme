@@ -7,6 +7,7 @@
     "Please enter a voucher code": "Please enter a voucher code",
     "That variant no longer exists.": "That variant no longer exists.",
     "This voucher has already been used": "This voucher has already been used",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "Too many wrong codes. Please wait 15 minutes and try again.",
     "Unable to apply voucher. Please try again": "Unable to apply voucher. Please try again",
     "Unable to identify your device": "Unable to identify your device",
     "Unable to save the image": "Unable to save the image",

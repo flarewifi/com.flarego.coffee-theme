@@ -7,6 +7,7 @@
     "Please enter a voucher code": "कृपया वाउचर कोड दर्ज करें",
     "That variant no longer exists.": "वह वेरिएंट अब मौजूद नहीं है।",
     "This voucher has already been used": "यह वाउचर पहले ही इस्तेमाल किया जा चुका है",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "ग़लत कोड बहुत ज़्यादा दर्ज हुए हैं। कृपया 15 मिनट रुकें और फिर से प्रयास करें।",
     "Unable to apply voucher. Please try again": "वाउचर लागू करने में असमर्थ। कृपया पुनः प्रयास करें",
     "Unable to identify your device": "आपके डिवाइस की पहचान करने में असमर्थ",
     "Unable to save the image": "इमेज सहेजने में असमर्थ",

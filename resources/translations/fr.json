@@ -7,6 +7,7 @@
     "Please enter a voucher code": "Veuillez saisir un code de bon",
     "That variant no longer exists.": "Cette variante n'existe plus.",
     "This voucher has already been used": "Ce bon a déjà été utilisé",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "Trop de codes incorrects. Veuillez attendre 15 minutes puis réessayez.",
     "Unable to apply voucher. Please try again": "Impossible d'appliquer le bon. Veuillez réessayer",
     "Unable to identify your device": "Impossible d'identifier votre appareil",
     "Unable to save the image": "Impossible d'enregistrer l'image",

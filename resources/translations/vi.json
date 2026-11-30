@@ -7,6 +7,7 @@
     "Please enter a voucher code": "Vui lòng nhập mã voucher",
     "That variant no longer exists.": "Biến thể đó không còn tồn tại nữa.",
     "This voucher has already been used": "Voucher này đã được sử dụng",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "Quá nhiều mã sai. Vui lòng đợi 15 phút và thử lại.",
     "Unable to apply voucher. Please try again": "Không thể áp dụng voucher. Vui lòng thử lại",
     "Unable to identify your device": "Không thể nhận diện thiết bị của bạn",
     "Unable to save the image": "Không thể lưu hình ảnh",
