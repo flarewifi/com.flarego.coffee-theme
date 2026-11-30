@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -45,6 +46,11 @@ func PortalVoucherCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 
 		voucher, err := api.Vouchers().FindByCode(ctx, code)
 		if err != nil {
+			if errors.Is(err, sdkapi.ErrVoucherTooManyTries) {
+				res.FlashMsg(w, r, api.Translate("error", "Too many wrong codes. Please wait 15 minutes and try again."), sdkapi.FlashMsgError)
+				res.RedirectToPortal(w, r)
+				return
+			}
 			res.FlashMsg(w, r, api.Translate("error", "Voucher code not found"), sdkapi.FlashMsgError)
 			res.RedirectToPortal(w, r)
 			return
