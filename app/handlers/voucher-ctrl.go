@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -45,25 +46,26 @@ func PortalVoucherCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 
 		voucher, err := api.Vouchers().FindByCode(ctx, code)
 		if err != nil {
-			res.FlashMsg(w, r, api.Translate("error", "Voucher code not found"), sdkapi.FlashMsgError)
-			res.RedirectToPortal(w, r)
-			return
-		}
-
-		// Reject already-used vouchers. This is a cheap pre-filter only -- it
-		// is not atomic with Activate() below, which claims the voucher
-		// atomically before granting any credits (#1490), so a genuinely
-		// concurrent double-submit that passes this check twice still can't
-		// double-activate.
-		if voucher.ActivatedAt() != nil {
-			res.FlashMsg(w, r, api.Translate("error", "This voucher has already been used"), sdkapi.FlashMsgError)
+			// A used code -- a used single-use one, or a shareable whose shared
+			// session is full, ended or expired -- surfaces as already activated;
+			// an unknown or mistyped code reads as not found.
+			msg := api.Translate("error", "Voucher code not found")
+			if errors.Is(err, sdkapi.ErrVoucherAlreadyActivated) {
+				msg = api.Translate("error", "This voucher has already been used")
+			}
+			res.FlashMsg(w, r, msg, sdkapi.FlashMsgError)
 			res.RedirectToPortal(w, r)
 			return
 		}
 
 		if _, err := api.Vouchers().Activate(ctx, sdkapi.ActivateVoucherParams{ID: voucher.ID(), Device: clnt}); err != nil {
-			api.Logger().Error("coffee-theme: voucher activation failed: " + err.Error())
-			res.FlashMsg(w, r, api.Translate("error", "Unable to apply voucher. Please try again"), sdkapi.FlashMsgError)
+			// A lost claim race reads as already used, not a failure to apply.
+			if errors.Is(err, sdkapi.ErrVoucherAlreadyActivated) {
+				res.FlashMsg(w, r, api.Translate("error", "This voucher has already been used"), sdkapi.FlashMsgError)
+			} else {
+				api.Logger().Error("coffee-theme: voucher activation failed: " + err.Error())
+				res.FlashMsg(w, r, api.Translate("error", "Unable to apply voucher. Please try again"), sdkapi.FlashMsgError)
+			}
 			res.RedirectToPortal(w, r)
 			return
 		}
