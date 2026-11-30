@@ -7,6 +7,7 @@
     "Please enter a voucher code": "Введите код ваучера",
     "That variant no longer exists.": "Этого варианта больше не существует.",
     "This voucher has already been used": "Этот ваучер уже использован",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "Слишком много неверных кодов. Пожалуйста, подождите 15 минут и попробуйте снова.",
     "Unable to apply voucher. Please try again": "Не удалось применить ваучер. Попробуйте ещё раз",
     "Unable to identify your device": "Не удалось определить ваше устройство",
     "Unable to save the image": "Не удалось сохранить изображение",

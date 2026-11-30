@@ -7,6 +7,7 @@
     "Please enter a voucher code": "እባክዎ የቫውቸር ኮድ ያስገቡ",
     "That variant no longer exists.": "ያ ስሪት ከእንግዲህ የለም።",
     "This voucher has already been used": "ይህ ቫውቸር ቀደም ብሎ ጥቅም ላይ ውሏል",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "የተሳሳተ ኮዶች በጣም ብዙ ናቸው። እባክዎ 15 ደቂቃ ይጠብቁ እና እንደገና ይሞክሩ።",
     "Unable to apply voucher. Please try again": "ቫውቸሩን መጠቀም አልተቻለም። እባክዎ እንደገና ይሞክሩ",
     "Unable to identify your device": "መሣሪያዎን መለየት አልተቻለም",
     "Unable to save the image": "ምስሉን ማስቀመጥ አልተቻለም",

@@ -7,6 +7,7 @@
     "Please enter a voucher code": "الرجاء إدخال رمز القسيمة",
     "That variant no longer exists.": "هذا المتغيّر لم يعد موجودًا.",
     "This voucher has already been used": "تم استخدام هذه القسيمة بالفعل",
+    "Too many wrong codes. Please wait 15 minutes and try again.": "أكواد خاطئة كثيرة جدًا. يرجى الانتظار 15 دقيقة ثم المحاولة مرة أخرى.",
     "Unable to apply voucher. Please try again": "تعذر تطبيق القسيمة. الرجاء المحاولة مرة أخرى",
     "Unable to identify your device": "تعذر التعرف على جهازك",
     "Unable to save the image": "تعذر حفظ الصورة",
