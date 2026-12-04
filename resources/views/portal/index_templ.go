@@ -1000,11 +1000,21 @@ func PortalLoginPage(api sdkapi.IPluginApi, csrfHTML string, data sdkapi.LoginPa
 }
 
 // navBtnClass returns a default-size Bootstrap button class for each action:
-// the coin/insert-coin item is the filled coffee-brown primary, the rest are
-// outline buttons. Sizing is Bootstrap's default (.btn); only the color varies.
+// the coin/insert-coin item is the filled coffee-brown primary, the
+// Connect and Resume actions are outline buttons with the fixed-green
+// .btn-go class, the Pause action an outline button with the fixed-amber
+// .btn-pause class, and the rest plain outline buttons. The .btn-go and
+// .btn-pause colours are hard-coded and do not follow the theme's own
+// button colours (see the .action-buttons rules in portal.css). Sizing is
+// Bootstrap's default (.btn); only the color varies.
 func navBtnClass(nav sdkapi.PortalNavItem) string {
-	if nav.ExtraAttrs["id"] == "insert-coin-btn" {
+	switch nav.ExtraAttrs["id"] {
+	case "insert-coin-btn":
 		return "btn btn-coffee"
+	case "pause-session-btn":
+		return "btn btn-outline-coffee btn-pause"
+	case "resume-session-btn", "start-session-btn":
+		return "btn btn-outline-coffee btn-go"
 	}
 	return "btn btn-outline-coffee"
 }
