@@ -9,20 +9,23 @@ import (
 	"com.flarego.coffee-theme/resources/views/portal"
 )
 
-// PortalStatusBarCtrl re-renders the connected/disconnected status pill on
-// session connect/disconnect SSE events.
+// PortalStatusBarCtrl re-renders the status pill (paused, connected or
+// disconnected) on session connect/disconnect and credits SSE events (pause
+// and resume emit credits).
 func PortalStatusBarCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		isConnected := false
+		isPaused := false
 
 		clnt, err := api.Http().GetClientDevice(r)
 		if err != nil {
 			api.Logger().Error(fmt.Sprintf("coffee-theme status-bar: get client device error: %v", err))
 		} else {
 			isConnected = clnt.Session().IsConnected()
+			isPaused = clnt.Session().IsPaused()
 		}
 
-		portal.StatusBar(api, isConnected).Render(r.Context(), w)
+		portal.StatusBar(api, isConnected, isPaused).Render(r.Context(), w)
 	}
 }
 
