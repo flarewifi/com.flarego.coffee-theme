@@ -219,6 +219,13 @@ body.coffee-portal {
 .action-buttons .btn-icon { display: inline-flex; vertical-align: -2px; margin-right: 6px; }
 .action-buttons .btn-icon svg { width: 18px; height: 18px; }
 
+/* Issue #4776: the connection control in fixed colours, whatever the theme's own
+ * button colours are. Connect/Resume green, Pause amber. The !important and the
+ * background-image/box-shadow resets keep the theme's gradients and shadows from
+ * washing the colours out. */
+.action-buttons .btn-pause{--bs-btn-color:#1a1a1a;--bs-btn-bg:#ffc107;--bs-btn-border-color:#ffc107;color:#1a1a1a!important;background:#ffc107!important;background-image:none!important;border-color:#ffc107!important;box-shadow:none!important}
+.action-buttons .btn-go{--bs-btn-color:#fff;--bs-btn-bg:#198754;--bs-btn-border-color:#198754;color:#fff!important;background:#198754!important;background-image:none!important;border-color:#198754!important;box-shadow:none!important}
+
 /* ---- Theme-specific voucher input (bottom of the buttons) ---- */
 .voucher-form {
   margin-top: 14px;
