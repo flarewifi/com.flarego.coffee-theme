@@ -6,6 +6,7 @@
     "Logo must be a PNG, JPG, WEBP, GIF, or SVG image": "Ảnh logo phải là PNG, JPG, WEBP, GIF hoặc SVG",
     "Please enter a voucher code": "Vui lòng nhập mã voucher",
     "That variant no longer exists.": "Biến thể đó không còn tồn tại nữa.",
+    "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.": "Mã voucher này không thể sử dụng được với cấu hình hiện tại. Hãy yêu cầu chủ máy sửa lượng dữ liệu hoặc ngày hết hạn.",
     "This voucher has already been used": "Voucher này đã được sử dụng",
     "Too many wrong codes. Please wait 15 minutes and try again.": "Quá nhiều mã sai. Vui lòng đợi 15 phút và thử lại.",
     "Unable to apply voucher. Please try again": "Không thể áp dụng voucher. Vui lòng thử lại",

@@ -6,6 +6,7 @@
     "Logo must be a PNG, JPG, WEBP, GIF, or SVG image": "አርማው PNG, JPG, WEBP, GIF ወይም SVG ምስል መሆን አለበት",
     "Please enter a voucher code": "እባክዎ የቫውቸር ኮድ ያስገቡ",
     "That variant no longer exists.": "ያ ስሪት ከእንግዲህ የለም።",
+    "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.": "ይህ የቫውቸር ኮድ እንደተዋቀረው መጠቀም አይቻልም። እባክዎ የማሽኑን ባለቤት የውሂብ መጠኑን ወይም የማብቂያ ቀኑን እንዲያስተካክሉ ይጠይቁ።",
     "This voucher has already been used": "ይህ ቫውቸር ቀደም ብሎ ጥቅም ላይ ውሏል",
     "Too many wrong codes. Please wait 15 minutes and try again.": "የተሳሳተ ኮዶች በጣም ብዙ ናቸው። እባክዎ 15 ደቂቃ ይጠብቁ እና እንደገና ይሞክሩ።",
     "Unable to apply voucher. Please try again": "ቫውቸሩን መጠቀም አልተቻለም። እባክዎ እንደገና ይሞክሩ",

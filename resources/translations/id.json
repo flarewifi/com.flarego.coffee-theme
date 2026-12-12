@@ -6,6 +6,7 @@
     "Logo must be a PNG, JPG, WEBP, GIF, or SVG image": "Logo harus berupa gambar PNG, JPG, WEBP, GIF, atau SVG",
     "Please enter a voucher code": "Silakan masukkan kode voucher",
     "That variant no longer exists.": "Varian itu sudah tidak ada lagi.",
+    "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.": "Kode voucher ini tidak dapat digunakan dengan pengaturan saat ini. Minta pemilik mesin untuk memperbaiki jumlah data atau tanggal kedaluwarsanya.",
     "This voucher has already been used": "Voucher ini sudah digunakan",
     "Too many wrong codes. Please wait 15 minutes and try again.": "Terlalu banyak kode salah. Silakan tunggu 15 menit dan coba lagi.",
     "Unable to apply voucher. Please try again": "Tidak dapat menerapkan voucher. Silakan coba lagi",

@@ -6,6 +6,7 @@
     "Logo must be a PNG, JPG, WEBP, GIF, or SVG image": "Le logo doit être une image PNG, JPG, WEBP, GIF ou SVG",
     "Please enter a voucher code": "Veuillez saisir un code de bon",
     "That variant no longer exists.": "Cette variante n'existe plus.",
+    "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.": "Ce code de bon ne peut pas être utilisé tel qu'il est configuré. Veuillez demander au propriétaire de la machine de corriger la quantité de données ou la date d'expiration.",
     "This voucher has already been used": "Ce bon a déjà été utilisé",
     "Too many wrong codes. Please wait 15 minutes and try again.": "Trop de codes incorrects. Veuillez attendre 15 minutes puis réessayez.",
     "Unable to apply voucher. Please try again": "Impossible d'appliquer le bon. Veuillez réessayer",
