@@ -6,6 +6,7 @@
     "Logo must be a PNG, JPG, WEBP, GIF, or SVG image": "लोगो PNG, JPG, WEBP, GIF, या SVG इमेज होना चाहिए",
     "Please enter a voucher code": "कृपया वाउचर कोड दर्ज करें",
     "That variant no longer exists.": "वह वेरिएंट अब मौजूद नहीं है।",
+    "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.": "इस वाउचर कोड को उसके मौजूदा सेटअप के साथ उपयोग नहीं किया जा सकता। मशीन मालिक से इसकी डेटा मात्रा या समाप्ति तिथि सुधारने को कहें।",
     "This voucher has already been used": "यह वाउचर पहले ही इस्तेमाल किया जा चुका है",
     "Too many wrong codes. Please wait 15 minutes and try again.": "ग़लत कोड बहुत ज़्यादा दर्ज हुए हैं। कृपया 15 मिनट रुकें और फिर से प्रयास करें।",
     "Unable to apply voucher. Please try again": "वाउचर लागू करने में असमर्थ। कृपया पुनः प्रयास करें",

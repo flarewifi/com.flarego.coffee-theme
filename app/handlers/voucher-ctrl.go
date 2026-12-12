@@ -67,6 +67,11 @@ func PortalVoucherCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 			// A lost claim race reads as already used, not a failure to apply.
 			if errors.Is(err, sdkapi.ErrVoucherAlreadyActivated) {
 				res.FlashMsg(w, r, api.Translate("error", "This voucher has already been used"), sdkapi.FlashMsgError)
+			} else if errors.Is(err, sdkapi.ErrVoucherNotGrantable) {
+				// Its stored amount or end date cannot be granted as it is;
+				// that is the machine owner's data to correct, not a retry.
+				api.Logger().Error("coffee-theme: voucher activation failed: " + err.Error())
+				res.FlashMsg(w, r, api.Translate("error", "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date."), sdkapi.FlashMsgError)
 			} else {
 				api.Logger().Error("coffee-theme: voucher activation failed: " + err.Error())
 				res.FlashMsg(w, r, api.Translate("error", "Unable to apply voucher. Please try again"), sdkapi.FlashMsgError)

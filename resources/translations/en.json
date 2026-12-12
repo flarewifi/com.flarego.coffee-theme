@@ -6,6 +6,7 @@
     "Logo must be a PNG, JPG, WEBP, GIF, or SVG image": "Logo must be a PNG, JPG, WEBP, GIF, or SVG image",
     "Please enter a voucher code": "Please enter a voucher code",
     "That variant no longer exists.": "That variant no longer exists.",
+    "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.": "This voucher code can't be used as it is set up. Ask the machine owner to correct its data amount or end date.",
     "This voucher has already been used": "This voucher has already been used",
     "Too many wrong codes. Please wait 15 minutes and try again.": "Too many wrong codes. Please wait 15 minutes and try again.",
     "Unable to apply voucher. Please try again": "Unable to apply voucher. Please try again",
