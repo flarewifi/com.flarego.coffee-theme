@@ -65,7 +65,7 @@ func PortalSessionInfoCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 			}
 		}
 
-		portal.SessionInfo(api, clnt, session, summary, isRunning, summary.HasAccess()).Render(r.Context(), w)
+		portal.SessionInfo(api, clnt, session, summary, isRunning).Render(r.Context(), w)
 	}
 }
 

@@ -68,7 +68,7 @@ templ PortalIndexPage(api sdkapi.IPluginApi, data PortalIndexData) {
 				sdkapi.PortalEventSessionConnected, sdkapi.PortalEventSessionDisconnected, sdkapi.PortalEventSessionActivated) }
 			hx-swap="innerHTML"
 		>
-			@SessionInfo(api, data.Client, data.Session, data.Summary, data.IsSessionRunning, data.Summary.HasAccess())
+			@SessionInfo(api, data.Client, data.Session, data.Summary, data.IsSessionRunning)
 		</div>
 		<!-- Action buttons — default-size Bootstrap buttons stacked vertically
 		     (d-grid). The primary (insert coin) is filled coffee-brown; the rest
@@ -174,12 +174,14 @@ func queuedExtraDataMb(session sdkapi.SessionData, summary sdkapi.SessionSummary
 
 // SessionInfo is the wifi credits box: time and data left while the phone is
 // connected, and also while it is not but still holds wifi credits (a
-// device-code restore starts no session), plus its device code.
-templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdkapi.SessionData, summary sdkapi.SessionSummary, isRunning bool, showDeviceCode bool) {
+// device-code restore starts no session). Its device code row shows in every
+// state, unless the operator hid it (issue #5407).
+templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdkapi.SessionData, summary sdkapi.SessionSummary, isRunning bool) {
 	{{ hideTime := timeLeftHidden(api) }}
 	{{ live := isRunning && !session.Exhausted() && !(hideTime && summary.DataMb <= 0) }}
 	{{ idle := !isRunning && ((summary.TimeSecs > 0 && !hideTime) || summary.DataMb > 0) }}
-	if live || idle || showDeviceCode {
+	{{ showCode := clnt != nil && clnt.ID() != 0 && !deviceCodeHidden(api) }}
+	if live || idle || showCode {
 		<div class="session-summary">
 			if (live || idle) && summary.TimeSecs > 0 && !hideTime {
 				<div class="session-metric">
@@ -214,9 +216,9 @@ templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdka
 					}
 				</div>
 			}
-			if showDeviceCode {
+			if showCode {
 				// The component reads (and mints on first read) the code
-				// itself, hence the credits gate.
+				// itself.
 				@api.UI().DeviceCodeDisplay(clnt)
 			}
 		</div>
@@ -302,4 +304,11 @@ func navAttrsNoClass(nav sdkapi.PortalNavItem) map[string]any {
 func timeLeftHidden(api sdkapi.IPluginApi) bool {
 	cfg, err := api.Config().Application().Get()
 	return err == nil && cfg.HidePortalTimeLeft
+}
+
+// deviceCodeHidden reports whether the operator hid the portal's device code
+// (System > General). A config read error keeps it shown.
+func deviceCodeHidden(api sdkapi.IPluginApi) bool {
+	cfg, err := api.Config().Application().Get()
+	return err == nil && cfg.HidePortalDeviceCode
 }
