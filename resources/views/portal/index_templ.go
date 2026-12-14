@@ -1043,7 +1043,7 @@ func timeLeftHidden(api sdkapi.IPluginApi) bool {
 }
 
 // deviceCodeHidden reports whether the operator hid the portal's device code
-// (System > General). A config read error keeps it shown.
+// (Wifi Hotspot > Portal Settings). A config read error keeps it shown.
 func deviceCodeHidden(api sdkapi.IPluginApi) bool {
 	cfg, err := api.Config().Application().Get()
 	return err == nil && cfg.HidePortalDeviceCode
