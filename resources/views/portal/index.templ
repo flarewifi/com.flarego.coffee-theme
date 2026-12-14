@@ -300,7 +300,7 @@ func navAttrsNoClass(nav sdkapi.PortalNavItem) map[string]any {
 }
 
 // timeLeftHidden reports whether the operator hid the portal's Time Left
-// countdown (System > General). A config read error keeps it shown.
+// countdown (Wifi Hotspot > Portal Settings). A config read error keeps it shown.
 func timeLeftHidden(api sdkapi.IPluginApi) bool {
 	cfg, err := api.Config().Application().Get()
 	return err == nil && cfg.HidePortalTimeLeft
