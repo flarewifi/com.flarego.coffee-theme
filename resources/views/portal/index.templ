@@ -175,12 +175,23 @@ func queuedExtraDataMb(session sdkapi.SessionData, summary sdkapi.SessionSummary
 // SessionInfo is the wifi credits box: time and data left while the phone is
 // connected, and also while it is not but still holds wifi credits (a
 // device-code restore starts no session). Its device code row shows in every
-// state, unless the operator hid it (issue #5407).
+// state, unless the operator hid it (issue #5407). A subscription stands in for
+// both figures: while one runs they stay hidden and core's SubscriptionUntil
+// row says what is left instead.
 templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdkapi.SessionData, summary sdkapi.SessionSummary, isRunning bool) {
 	{{ hideTime := timeLeftHidden(api) }}
-	{{ live := isRunning && !session.Exhausted() && !(hideTime && summary.DataMb <= 0) }}
-	{{ idle := !isRunning && ((summary.TimeSecs > 0 && !hideTime) || summary.DataMb > 0) }}
+	{{ subscribed := summary.SubscriptionExpiresAt != nil }}
+	{{ live := !subscribed && isRunning && !session.Exhausted() && !(hideTime && summary.DataMb <= 0) }}
+	{{ idle := !subscribed && !isRunning && ((summary.TimeSecs > 0 && !hideTime) || summary.DataMb > 0) }}
 	{{ showCode := clnt != nil && clnt.ID() != 0 && !deviceCodeHidden(api) }}
+	// The subscription row sits outside every condition above and outside the box
+	// below: a subscriber's own figures are gone, so nothing may gate the one line
+	// that replaces them -- not even the operator hiding the device code. Core
+	// renders nothing when there is no subscription state to report (an expired or
+	// ended notice excepted), so a plain device looks exactly as before.
+	@api.UI().LiveSession(clnt).SubscriptionUntilWithOpts(sdkapi.LiveSessionOpts{
+		Class: "session-subscription",
+	})
 	if live || idle || showCode {
 		<div class="session-summary">
 			if (live || idle) && summary.TimeSecs > 0 && !hideTime {
