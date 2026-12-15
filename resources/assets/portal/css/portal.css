@@ -178,8 +178,8 @@ body.coffee-portal {
 }
 /* Core's subscription row shares the figures' label and value looks (below);
  * it sits outside .session-summary, which a subscriber leaves empty, so it
- * brings the panel's rhythm with it. The cap and queued lines core also emits
- * inherit this muted brown. */
+ * brings the panel's rhythm with it. Every row core lists there -- the date and
+ * any other alike -- shares these two looks. */
 .session-subscription {
   display: block;
   margin: 6px 0 12px;
