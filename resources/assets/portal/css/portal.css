@@ -166,17 +166,38 @@ body.coffee-portal {
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(205, 184, 145, 0.28), rgba(111, 78, 55, 0.12));
 }
-.session-metric { text-align: center; }
-.session-label {
+/* Each figure is one row -- its label first, then the value after it -- so a
+ * figure no longer stacks over its own label. On a narrow screen the row wraps
+ * and the value drops below the whole (unbroken) label. */
+.session-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 8px;
+}
+/* Core's subscription row shares the figures' label and value looks (below);
+ * it sits outside .session-summary, which a subscriber leaves empty, so it
+ * brings the panel's rhythm with it. The cap and queued lines core also emits
+ * inherit this muted brown. */
+.session-subscription {
   display: block;
+  margin: 6px 0 12px;
+  font-size: 0.78rem;
+  text-align: center;
+  color: #7a6754;
+}
+.session-label,
+.session-subscription .flare-subscription-label {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #7a6754;
+  white-space: nowrap;
 }
-.session-value {
-  display: block;
-  font-size: 1.15rem;
+.session-value,
+.session-subscription .flare-subscription-expiry {
+  font-size: 1rem;
   font-weight: 700;
   color: var(--coffee-espresso);
 }
