@@ -5,7 +5,7 @@
   "version": "1.0.55",
   "opkg_packages": null,
   "apk_packages": null,
-  "sdk": "1.5.184",
+  "sdk": "1.5.185",
   "preinstall": "",
   "postinstall": "",
   "preuninstall": "",
