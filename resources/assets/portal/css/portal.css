@@ -151,6 +151,12 @@ body.coffee-portal {
   background: rgba(111, 78, 55, 0.12);
 }
 .status-disconnected .dot { background: var(--coffee-tan); }
+/* A paused session still counts as connected (core), so the pill reuses the
+ * disconnected classes but carries data-session-status="paused" (index.templ).
+ * This selector (class + attribute + class) outranks the two-class
+ * .status-disconnected .dot, so only the dot turns amber; the pill's neutral
+ * treatment and the leaf-green connected dot stay. */
+.status-pill[data-session-status="paused"] .dot { background: #d97706; }
 
 /* ---- Device info ---- */
 .device-info {
