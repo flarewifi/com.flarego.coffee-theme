@@ -196,7 +196,7 @@ templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdka
 		<div class="session-summary">
 			if (live || idle) && summary.TimeSecs > 0 && !hideTime {
 				<div class="session-metric">
-					<span class="session-label">{ api.Translate("label", "Time Left") }</span>
+					<span class="session-label visually-hidden">{ api.Translate("label", "Time Left") }</span>
 					if live && session.EnforcesTime() {
 						// The live ticker only ever counts down the ACTIVE session's own
 						// value -- data-extra-time-secs is what theme.js's setRenderer
@@ -214,7 +214,7 @@ templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdka
 			}
 			if (live || idle) && summary.DataMb > 0 {
 				<div class="session-metric">
-					<span class="session-label">{ api.Translate("label", "Remaining Data") }</span>
+					<span class="session-label visually-hidden">{ api.Translate("label", "Remaining Data") }</span>
 					if live && session.EnforcesData() {
 						// See the time metric above -- same data-extra-*-mb mechanism.
 						@api.UI().LiveSession(clnt).RemainingDataMbWithOpts(sdkapi.LiveSessionOpts{
