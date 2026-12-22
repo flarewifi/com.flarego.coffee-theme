@@ -106,7 +106,7 @@ body.coffee-portal {
   object-fit: contain;
 }
 .banner {
-  margin: 10px 0 8px;
+  margin: 14px 0 10px;
 }
 .banner-img {
   width: 100%;
@@ -162,7 +162,7 @@ body.coffee-portal {
 .device-info {
   font-size: 0.78rem;
   color: #6d5a49;
-  margin: 0 0 10px;
+  margin-bottom: 12px;
 }
 .device-info .info-sep { margin: 0 6px; }
 
@@ -273,7 +273,7 @@ body.coffee-portal {
 }
 
 /* Stacked action buttons (Bootstrap .d-grid). Inline icon sits before the label. */
-.action-buttons { margin: 0 0 10px; }
+.action-buttons { margin-top: 12px; }
 .action-buttons .btn-icon { display: inline-flex; vertical-align: -2px; margin-right: 6px; }
 .action-buttons .btn-icon svg { width: 18px; height: 18px; }
 
@@ -286,8 +286,8 @@ body.coffee-portal {
 
 /* ---- Theme-specific voucher input (bottom of the buttons) ---- */
 .voucher-form {
-  margin: 0;
-  padding: 12px 10px;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px dashed rgba(111, 78, 55, 0.22);
 }
 .voucher-label {
@@ -427,7 +427,7 @@ body.coffee-portal {
 }
 
 /* ---- Internet status ---- */
-.internet-status { margin-top: 10px; }
+.internet-status { margin-top: 14px; }
 .internet-status p { margin: 0; font-size: 0.8rem; font-weight: 600; }
 .internet-up { color: #2f6b2b; }
 .internet-down { color: #a1401f; }
