@@ -197,7 +197,7 @@ body.coffee-portal {
  * follows the first, so a lone figure (time hidden, or no data left) gets no
  * divider above it. */
 .session-metric + .session-metric {
-  margin-block-start: 2px;
+  margin-block-start: 10px;
   padding-block-start: 8px;
   border-block-start: 2px solid var(--div);
 }
