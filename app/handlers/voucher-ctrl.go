@@ -64,6 +64,12 @@ func PortalVoucherCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 		}
 
 		if _, err := api.Vouchers().Activate(ctx, sdkapi.ActivateVoucherParams{ID: voucher.ID(), Device: clnt}); err != nil {
+			var refused *sdkapi.VoucherRefusedError
+			if errors.As(err, &refused) && refused.Reason != "" {
+				res.FlashMsg(w, r, refused.Reason, sdkapi.FlashMsgError)
+				res.RedirectToPortal(w, r)
+				return
+			}
 			// A lost claim race reads as already used, not a failure to apply.
 			if errors.Is(err, sdkapi.ErrVoucherAlreadyActivated) {
 				res.FlashMsg(w, r, api.Translate("error", "This voucher has already been used"), sdkapi.FlashMsgError)
