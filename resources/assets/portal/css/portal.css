@@ -13,6 +13,10 @@
   --coffee-ink: #2f2118;
   --coffee-leaf: #5a8f4e;
   --coffee-card: #fffaf1;
+  /* Session-box accents (issue #5907 compact revision): the hairline divider
+   * between the two figures and the soft glow behind the digits. */
+  --div: rgba(200, 162, 122, 0.55);
+  --glow: rgba(200, 162, 122, 0.32);
 }
 
 body.coffee-portal {
@@ -102,7 +106,7 @@ body.coffee-portal {
   object-fit: contain;
 }
 .banner {
-  margin: 14px 0 10px;
+  margin: 10px 0 8px;
 }
 .banner-img {
   width: 100%;
@@ -152,31 +156,44 @@ body.coffee-portal {
 .device-info {
   font-size: 0.78rem;
   color: #6d5a49;
-  margin-bottom: 12px;
+  margin: 0 0 10px;
 }
 .device-info .info-sep { margin: 0 6px; }
 
-/* ---- Session summary ---- */
+/* ---- Session summary ----
+ * Compact revision (issue #5907): the figures stack in a column, centred, with
+ * a tighter rhythm around the box. */
 .session-summary {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 26px;
-  margin: 6px 0 16px;
-  padding: 12px;
+  gap: 0;
+  text-align: center;
+  margin: 0 0 10px;
+  padding: 12px 10px;
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(205, 184, 145, 0.28), rgba(111, 78, 55, 0.12));
 }
-/* Each figure owns a full-width line of its own, so the two figures stack one
- * above the other. Its label is visually hidden (screen readers only), so the
- * line carries just the value, centred; a value too wide for the box wraps at
- * its spaces -- no truncation. */
+/* Each metric is its own centred column: its label is visually hidden (screen
+ * readers only), so the column carries just the value; a value too wide for
+ * the box wraps at its spaces -- no truncation. */
 .session-metric {
   display: flex;
-  flex: 0 0 100%;
+  flex-direction: column;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 2px 8px;
+  text-align: center;
+}
+/* The accent hairline sits between the two figures -- on whichever metric
+ * follows the first, so a lone figure (time hidden, or no data left) gets no
+ * divider above it. */
+.session-metric + .session-metric {
+  margin-block-start: 2px;
+  padding-block-start: 8px;
+  border-block-start: 2px solid var(--div);
 }
 /* Core's subscription row shares the figures' label and value looks (below);
  * it sits outside .session-summary, which a subscriber leaves empty, so it
@@ -206,12 +223,14 @@ body.coffee-portal {
 /* The two session figures are large caption-less numbers (issue #5907), scoped
  * to .session-metric so the subscription expiry above keeps 1rem. The plain
  * 1.8rem is the fallback for browsers without clamp(); one compact size for
- * both figures. Colour and weight stay the theme's (the shared rule above). */
+ * both figures. Colour and weight stay the theme's (the shared rule above).
+ * The soft accent glow behind the digits is the compact revision's. */
 .session-metric .session-value {
   font-size: 1.8rem;
   font-size: clamp(1.8rem, 9.5vw, 2.6rem);
   line-height: 1.08;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px var(--glow);
 }
 
 /* ---- Buttons ----
@@ -248,7 +267,7 @@ body.coffee-portal {
 }
 
 /* Stacked action buttons (Bootstrap .d-grid). Inline icon sits before the label. */
-.action-buttons { margin-top: 12px; }
+.action-buttons { margin: 0 0 10px; }
 .action-buttons .btn-icon { display: inline-flex; vertical-align: -2px; margin-right: 6px; }
 .action-buttons .btn-icon svg { width: 18px; height: 18px; }
 
@@ -261,8 +280,8 @@ body.coffee-portal {
 
 /* ---- Theme-specific voucher input (bottom of the buttons) ---- */
 .voucher-form {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin: 0;
+  padding: 12px 10px;
   border-top: 1px dashed rgba(111, 78, 55, 0.22);
 }
 .voucher-label {
@@ -291,20 +310,15 @@ body.coffee-portal {
 
 /* ---- Device code (issue #4230) ----
  * Core's compact components (.device-code* row, .dcf* claim form) in the coffee
- * palette. Scoped under .coffee-card to win over core's base CSS. Wrapping gives
- * the one-line code row its own full-width line under the metrics. */
-.coffee-card .session-summary {
-  flex-wrap: wrap;
-  row-gap: 2px;
-}
-/* Each figure is its own full-width line, so the summary's row-gap is just
- * the gap between the figures; the device code keeps today's 8px above its
- * divider with this margin (2px gap + 6px margin). */
+ * palette. Scoped under .coffee-card to win over core's base CSS. The summary
+ * stacks its children in a column now, so the one-line code row keeps its own
+ * full-width line under the metrics with align-self: stretch. */
+/* The code keeps its breathing room above its divider with this margin. */
 .coffee-card .session-metric + .device-code {
   margin-block-start: 6px;
 }
 .coffee-card .device-code {
-  flex: 0 0 100%;
+  align-self: stretch;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -407,7 +421,7 @@ body.coffee-portal {
 }
 
 /* ---- Internet status ---- */
-.internet-status { margin-top: 14px; }
+.internet-status { margin-top: 10px; }
 .internet-status p { margin: 0; font-size: 0.8rem; font-weight: 600; }
 .internet-up { color: #2f6b2b; }
 .internet-down { color: #a1401f; }
@@ -462,7 +476,6 @@ body.coffee-portal {
 
 @media (max-width: 420px) {
   .coffee-card { border-radius: 18px; padding: 22px 16px 24px; }
-  .session-summary { gap: 16px; }
 }
 
 /* On desktop the centered card leaves a large empty band between its bottom edge
