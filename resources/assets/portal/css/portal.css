@@ -166,11 +166,13 @@ body.coffee-portal {
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(205, 184, 145, 0.28), rgba(111, 78, 55, 0.12));
 }
-/* Each figure is one row -- its label first, then the value after it -- so a
- * figure no longer stacks over its own label. On a narrow screen the row wraps
- * and the value drops below the whole (unbroken) label. */
+/* Each figure owns a full-width line of its own, so the two figures stack one
+ * above the other. Its label is visually hidden (screen readers only), so the
+ * line carries just the value, centred; a value too wide for the box wraps at
+ * its spaces -- no truncation. */
 .session-metric {
   display: flex;
+  flex: 0 0 100%;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
@@ -200,6 +202,16 @@ body.coffee-portal {
   font-size: 1rem;
   font-weight: 700;
   color: var(--coffee-espresso);
+}
+/* The two session figures are large caption-less numbers (issue #5907), scoped
+ * to .session-metric so the subscription expiry above keeps 1rem. The plain
+ * 1.8rem is the fallback for browsers without clamp(); one compact size for
+ * both figures. Colour and weight stay the theme's (the shared rule above). */
+.session-metric .session-value {
+  font-size: 1.8rem;
+  font-size: clamp(1.8rem, 9.5vw, 2.6rem);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- Buttons ----
@@ -283,7 +295,13 @@ body.coffee-portal {
  * the one-line code row its own full-width line under the metrics. */
 .coffee-card .session-summary {
   flex-wrap: wrap;
-  row-gap: 8px;
+  row-gap: 2px;
+}
+/* Each figure is its own full-width line, so the summary's row-gap is just
+ * the gap between the figures; the device code keeps today's 8px above its
+ * divider with this margin (2px gap + 6px margin). */
+.coffee-card .session-metric + .device-code {
+  margin-block-start: 6px;
 }
 .coffee-card .device-code {
   flex: 0 0 100%;
