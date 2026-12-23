@@ -30,7 +30,12 @@ var sessionDividerBorder = regexp.MustCompile(`border-block-start\s*:\s*2px\s+so
 // The plain .session-metric rule only: the brace directly after the
 // selector excludes the sibling rule and the .session-value rule.
 var plainSessionMetricRule = regexp.MustCompile(`\.session-metric\s*\{([^}]*)\}`)
-var borderBlockStart = regexp.MustCompile(`border-block-start\s*:`)
+
+// Any top-edge border on the plain rule draws a line above a lone figure:
+// border-block-start, border-top, the border-block shorthand and the
+// border shorthand alike. The trailing colon keeps border-color and
+// border-block-end (the bottom edge) from matching.
+var anyTopBorder = regexp.MustCompile(`border(?:-block(?:-start)?|-top)?\s*:`)
 
 // The figures' sizing and glow, scoped to .session-metric so the
 // subscription expiry above keeps its shared 1rem look.
@@ -59,8 +64,8 @@ func TestSessionBoxCSSRules(t *testing.T) {
 	if p == nil {
 		t.Fatal("portal.css: no plain .session-metric rule")
 	}
-	if borderBlockStart.MatchString(p[1]) {
-		t.Errorf("portal.css: plain .session-metric rule %q declares border-block-start, which would put a divider above a lone figure", p[1])
+	if anyTopBorder.MatchString(p[1]) {
+		t.Errorf("portal.css: plain .session-metric rule %q declares a top border (border, border-top, border-block or border-block-start), which would put a divider above a lone figure", p[1])
 	}
 
 	m := sessionDividerRule.FindStringSubmatch(css)
