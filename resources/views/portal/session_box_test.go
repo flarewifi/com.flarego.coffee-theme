@@ -12,15 +12,25 @@ import (
 var sessionBoxDivVar = regexp.MustCompile(`--div\s*:\s*rgba\(\s*200,\s*162,\s*122,\s*0\.55\s*\)`)
 var sessionBoxGlowVar = regexp.MustCompile(`--glow\s*:\s*rgba\(\s*200,\s*162,\s*122,\s*0\.32\s*\)`)
 
+// CSS comments are stripped before matching, so commenting out an
+// asserted declaration disables it here too instead of still passing.
+var cssComment = regexp.MustCompile(`(?s)/\*.*?\*/`)
+
 // The divider rule only: the sibling selector matches a metric that follows
 // another one. hideTime gates the time metric (index.templ) while the data
 // metric is not gated, so a lone data figure has no preceding sibling and
-// must get no divider above it -- a bare .session-metric rule would give
-// it one, and this regex would stop matching.
+// must get no divider above it. The sibling selector alone does not
+// guarantee that: a border on the plain rule below would put a divider
+// above a lone figure too, which is why the plain rule is asserted too.
 var sessionDividerRule = regexp.MustCompile(`\.session-metric\s*\+\s*\.session-metric\s*\{([^}]*)\}`)
 var sessionDividerMargin = regexp.MustCompile(`margin-block-start\s*:\s*10px\b`)
 var sessionDividerPadding = regexp.MustCompile(`padding-block-start\s*:\s*8px\b`)
 var sessionDividerBorder = regexp.MustCompile(`border-block-start\s*:\s*2px\s+solid\s+var\(\s*--div\s*\)`)
+
+// The plain .session-metric rule only: the brace directly after the
+// selector excludes the sibling rule and the .session-value rule.
+var plainSessionMetricRule = regexp.MustCompile(`\.session-metric\s*\{([^}]*)\}`)
+var borderBlockStart = regexp.MustCompile(`border-block-start\s*:`)
 
 // The figures' sizing and glow, scoped to .session-metric so the
 // subscription expiry above keeps its shared 1rem look.
@@ -36,13 +46,21 @@ func TestSessionBoxCSSRules(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reading portal.css: %v", err)
 	}
-	css := string(cssBytes)
+	css := cssComment.ReplaceAllString(string(cssBytes), "")
 
 	if !sessionBoxDivVar.MatchString(css) {
 		t.Errorf("portal.css: no --div: rgba(200, 162, 122, 0.55) definition")
 	}
 	if !sessionBoxGlowVar.MatchString(css) {
 		t.Errorf("portal.css: no --glow: rgba(200, 162, 122, 0.32) definition")
+	}
+
+	p := plainSessionMetricRule.FindStringSubmatch(css)
+	if p == nil {
+		t.Fatal("portal.css: no plain .session-metric rule")
+	}
+	if borderBlockStart.MatchString(p[1]) {
+		t.Errorf("portal.css: plain .session-metric rule %q declares border-block-start, which would put a divider above a lone figure", p[1])
 	}
 
 	m := sessionDividerRule.FindStringSubmatch(css)
