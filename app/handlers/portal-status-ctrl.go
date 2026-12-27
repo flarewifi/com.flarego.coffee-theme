@@ -76,3 +76,11 @@ func PortalInternetStatusCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
 		portal.InternetStatus(api, api.Machine().IsOnline()).Render(r.Context(), w)
 	}
 }
+
+// PortalNavsCtrl re-renders the action-button list from the requesting
+// device's portal navigation items.
+func PortalNavsCtrl(api sdkapi.IPluginApi) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		portal.ActionButtons(api.Http().Navs().GetPortalItems(r)).Render(r.Context(), w)
+	}
+}

@@ -38,6 +38,7 @@ func SetupRoutes(api sdkapi.IPluginApi) {
 		sub.Get("/status-bar", handlers.PortalStatusBarCtrl(api)).Name("portal:coffee-theme:status-bar")
 		sub.Get("/session-info", handlers.PortalSessionInfoCtrl(api)).Name("portal:coffee-theme:session-info")
 		sub.Get("/internet-status", handlers.PortalInternetStatusCtrl(api)).Name("portal:coffee-theme:internet-status")
+		sub.Get("/navs", handlers.PortalNavsCtrl(api)).Name("portal:coffee-theme:navs")
 		sub.Post("/voucher", handlers.PortalVoucherCtrl(api)).Name("portal:coffee-theme:voucher")
 	})
 }

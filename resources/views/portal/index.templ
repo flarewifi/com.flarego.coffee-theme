@@ -80,21 +80,15 @@ templ PortalIndexPage(api sdkapi.IPluginApi, data PortalIndexData) {
 		<!-- Action buttons — default-size Bootstrap buttons stacked vertically
 		     (d-grid). The primary (insert coin) is filled coffee-brown; the rest
 		     are outline. -->
-		<div class="d-grid gap-2 action-buttons">
-			for _, nav := range data.Navs {
-				<a
-					href={ templ.SafeURL(nav.RouteUrl) }
-					class={ navBtnClass(nav) }
-					{ templ.Attributes(navAttrsNoClass(nav))... }
-				>
-					if nav.Icon != "" {
-						<span class="btn-icon">
-							@templ.Raw(nav.Icon)
-						</span>
-					}
-					{ nav.Label }
-				</a>
-			}
+		<div
+			class="d-grid gap-2 action-buttons"
+			hx-get={ api.Http().Helpers().UrlForRoute("portal:coffee-theme:navs") }
+			hx-trigger={ fmt.Sprintf("sse:%s, sse:%s, sse:%s queue:all",
+				sdkapi.PortalEventSessionConnected, sdkapi.PortalEventSessionDisconnected, sdkapi.PortalEventSessionCredits) }
+			hx-swap="innerHTML"
+			hx-on::before-request="const t = event.detail.requestConfig.triggeringEvent; if (t.type === 'sse:session:credits' && JSON.parse(t.detail.data).paused === (this.querySelector('#resume-session-btn') !== null)) event.preventDefault()"
+		>
+			@ActionButtons(data.Navs)
 		</div>
 		<!-- Enter voucher code (theme-specific, independent of wifi-hotspot) -->
 		<form
@@ -135,6 +129,25 @@ templ PortalIndexPage(api sdkapi.IPluginApi, data PortalIndexData) {
 	// Home page system sound: the theme's portal_index sound, else the operator's
 	// "Portal Welcome" upload. Renders nothing when the slot is empty or disabled.
 	@api.Sounds().RenderPlayer(sdkapi.SoundPortalIndex)
+}
+
+// ActionButtons renders only the nav anchors; the page and the navs handler
+// both call it, so a live refresh swaps in identical markup.
+templ ActionButtons(navs []sdkapi.PortalNavItem) {
+	for _, nav := range navs {
+		<a
+			href={ templ.SafeURL(nav.RouteUrl) }
+			class={ navBtnClass(nav) }
+			{ templ.Attributes(navAttrsNoClass(nav))... }
+		>
+			if nav.Icon != "" {
+				<span class="btn-icon">
+					@templ.Raw(nav.Icon)
+				</span>
+			}
+			{ nav.Label }
+		</a>
+	}
 }
 
 templ StatusBar(api sdkapi.IPluginApi, isConnected, isPaused bool) {
