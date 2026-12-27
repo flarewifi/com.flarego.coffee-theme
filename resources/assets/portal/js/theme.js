@@ -18,7 +18,7 @@ window.$flare.ui.liveSession.setRenderer(function (el, text, value, kind) {
         : window.$flare.ui.liveSession.formatTimeSecs(total);
     }
   }
-  el.textContent = text;
+  window.$flare.ui.liveSession.setText(el, text);
 });
 
 // Ensure Enter submits the admin login form even inside the portal layout.

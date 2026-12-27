@@ -62,11 +62,18 @@ templ PortalIndexPage(api sdkapi.IPluginApi, data PortalIndexData) {
 			</div>
 		}
 		<!-- Session summary -->
+		// Pause and resume emit only session:credits, which core also sends on
+		// every save tick. A credits refresh is swapped in only when the paused
+		// state flips, so a tick doesn't re-mask a revealed device code or replay
+		// the card's entrance. queue:all keeps a tick that arrives mid-request
+		// from displacing a queued session refresh (htmx keeps only the last).
 		<div
 			hx-get={ api.Http().Helpers().UrlForRoute("portal:coffee-theme:session-info") }
-			hx-trigger={ fmt.Sprintf("sse:%s, sse:%s, sse:%s",
-				sdkapi.PortalEventSessionConnected, sdkapi.PortalEventSessionDisconnected, sdkapi.PortalEventSessionActivated) }
+			hx-trigger={ fmt.Sprintf("sse:%s, sse:%s, sse:%s, sse:%s queue:all",
+				sdkapi.PortalEventSessionConnected, sdkapi.PortalEventSessionDisconnected, sdkapi.PortalEventSessionActivated,
+				sdkapi.PortalEventSessionCredits) }
 			hx-swap="innerHTML"
+			hx-on::before-swap="if (event.detail.requestConfig.triggeringEvent.type === 'sse:session:credits' && event.detail.serverResponse.includes('is-paused') === (this.querySelector('.is-paused') !== null)) event.detail.shouldSwap = false"
 		>
 			@SessionInfo(api, data.Client, data.Session, data.Summary, data.IsSessionRunning)
 		</div>
@@ -172,12 +179,14 @@ func queuedExtraDataMb(session sdkapi.SessionData, summary sdkapi.SessionSummary
 	return 0
 }
 
-// SessionInfo is the wifi credits box: time and data left while the phone is
-// connected, and also while it is not but still holds wifi credits (a
-// device-code restore starts no session). Its device code row shows in every
-// state, unless the operator hid it (issue #5407). A subscription stands in for
-// both figures: while one runs they stay hidden and core's SubscriptionUntil
-// row says what is left instead.
+// SessionInfo is the wifi credits box: captioned time and data figures (unit
+// letters split through core's SplitUnits) while the phone is connected, and
+// also while it is not but still holds wifi credits (a device-code restore
+// starts no session). A running session adds a Running/Paused state line below
+// the figures. Its device code row shows in every state, unless the operator
+// hid it (issue #5407). A subscription stands in for both figures: while one
+// runs they stay hidden and core's SubscriptionUntil row says what is left
+// instead.
 templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdkapi.SessionData, summary sdkapi.SessionSummary, isRunning bool) {
 	{{ hideTime := timeLeftHidden(api) }}
 	{{ subscribed := summary.SubscriptionExpiresAt != nil }}
@@ -192,38 +201,52 @@ templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdka
 	@api.UI().LiveSession(clnt).SubscriptionUntilWithOpts(sdkapi.LiveSessionOpts{
 		Class: "session-subscription",
 	})
-	if live || idle || showCode {
-		<div class="session-summary">
+	if isRunning || idle || showCode {
+		<div class={ "session-summary", templ.KV("is-paused", isRunning && session.IsPaused) }>
 			if (live || idle) && summary.TimeSecs > 0 && !hideTime {
 				<div class="session-metric">
-					<span class="session-label visually-hidden">{ api.Translate("label", "Time Left") }</span>
+					<span class="session-label">{ api.Translate("label", "Time Left") }</span>
 					if live && session.EnforcesTime() {
 						// The live ticker only ever counts down the ACTIVE session's own
 						// value -- data-extra-time-secs is what theme.js's setRenderer
 						// adds back on top each render so the figure on screen stays the
 						// device's TOTAL, queued sessions included.
 						@api.UI().LiveSession(clnt).RemainingTimeSecsWithOpts(sdkapi.LiveSessionOpts{
-							Class:   "session-value",
-							Attrs:   templ.Attributes{"data-extra-time-secs": strconv.Itoa(queuedExtraTimeSecs(session, summary))},
-							Content: PlainText(sdkutils.FormatTimeSecs(summary.TimeSecs)),
+							Class:      "session-value",
+							Attrs:      templ.Attributes{"data-extra-time-secs": strconv.Itoa(queuedExtraTimeSecs(session, summary))},
+							SplitUnits: true,
+							Content:    api.UI().SplitUnits(sdkutils.FormatTimeSecs(summary.TimeSecs)),
 						})
 					} else {
-						<span class="session-value">{ sdkutils.FormatTimeSecs(summary.TimeSecs) }</span>
+						<span class="session-value">@api.UI().SplitUnits(sdkutils.FormatTimeSecs(summary.TimeSecs))</span>
 					}
 				</div>
 			}
 			if (live || idle) && summary.DataMb > 0 {
 				<div class="session-metric">
-					<span class="session-label visually-hidden">{ api.Translate("label", "Remaining Data") }</span>
+					<span class="session-label">{ api.Translate("label", "Remaining Data") }</span>
 					if live && session.EnforcesData() {
 						// See the time metric above -- same data-extra-*-mb mechanism.
 						@api.UI().LiveSession(clnt).RemainingDataMbWithOpts(sdkapi.LiveSessionOpts{
-							Class:   "session-value",
-							Attrs:   templ.Attributes{"data-extra-data-mb": strconv.FormatFloat(queuedExtraDataMb(session, summary), 'f', -1, 64)},
-							Content: PlainText(sdkutils.FormatByteData(summary.DataMb)),
+							Class:      "session-value",
+							Attrs:      templ.Attributes{"data-extra-data-mb": strconv.FormatFloat(queuedExtraDataMb(session, summary), 'f', -1, 64)},
+							SplitUnits: true,
+							Content:    api.UI().SplitUnits(sdkutils.FormatByteData(summary.DataMb)),
 						})
 					} else {
-						<span class="session-value">{ sdkutils.FormatByteData(summary.DataMb) }</span>
+						<span class="session-value">@api.UI().SplitUnits(sdkutils.FormatByteData(summary.DataMb))</span>
+					}
+				</div>
+			}
+			if isRunning {
+				// Running/paused is the one piece of state the numbers alone cannot
+				// convey: a paused session's figure is frozen, and without this it
+				// looks like a stuck clock.
+				<div class="session-state"><span class="session-dot" aria-hidden="true"></span>
+					if session.IsPaused {
+						{ api.Translate("label", "Paused") }
+					} else {
+						{ api.Translate("label", "Running") }
 					}
 				</div>
 			}
@@ -234,14 +257,6 @@ templ SessionInfo(api sdkapi.IPluginApi, clnt sdkapi.IClientDevice, session sdka
 			}
 		</div>
 	}
-}
-
-// PlainText renders a formatted figure with no extra markup -- this theme has
-// no styled shape of its own for the session value, so this is just
-// LiveSessionOpts.Content's minimal text-only component, escaped like any
-// other templ interpolation.
-templ PlainText(s string) {
-	{ s }
 }
 
 templ InternetStatus(api sdkapi.IPluginApi, isOnline bool) {
